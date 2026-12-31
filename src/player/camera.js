@@ -1,0 +1,1 @@
+export function bindCamera(canvas,player,width){if(width>850){canvas.addEventListener('click',()=>canvas.requestPointerLock?.());addEventListener('mousemove',e=>{if(document.pointerLockElement===canvas){player.yaw-=e.movementX*.0022;player.pitch=Math.max(-1.2,Math.min(1.1,player.pitch-e.movementY*.002))}})} }
