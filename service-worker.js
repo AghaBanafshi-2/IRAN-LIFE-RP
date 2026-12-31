@@ -1,16 +1,5 @@
-const CACHE='iran-life-shell-v1';
-self.addEventListener('install',event=>event.waitUntil((async()=>{const c=await caches.open(CACHE);await c.addAll(['./','./index.html','./manifest.webmanifest']);await self.skipWaiting()})()));
-self.addEventListener('activate',event=>event.waitUntil((async()=>{const keys=await caches.keys();await Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)));await self.clients.claim()})()));
-self.addEventListener('fetch',event=>{
- const req=event.request;if(req.method!=='GET')return;
- event.respondWith((async()=>{
-  const cached=await caches.match(req);if(cached)return cached;
-  try{
-   const response=await fetch(req);
-   if(response&&response.status===200&&(response.type==='basic'||response.type==='cors')){
-    const cache=await caches.open(CACHE);cache.put(req,response.clone()).catch(()=>{});
-   }
-   return response;
-  }catch(error){const fallback=await caches.match('./index.html');if(fallback&&req.mode==='navigate')return fallback;throw error}
- })())
-});
+const CACHE='iran-life-shell-v2';
+const SHELL=['./','./index.html','./manifest.webmanifest','./styles/main.css','./styles/hud.css','./styles/mobile.css','./src/main.js','./src/world/city.js','./src/player/controller.js','./src/player/camera.js','./src/mobile/joystick.js','./src/npc/navigation.js','./src/npc/behavior.js','./src/npc/crowd.js','./src/assets/loaders.js','./src/vehicles/car.js','./src/vehicles/driving.js'];
+self.addEventListener('install',event=>event.waitUntil((async()=>{const c=await caches.open(CACHE);await c.addAll(SHELL);await self.skipWaiting()})()));
+self.addEventListener('activate',event=>event.waitUntil((async()=>{for(const k of await caches.keys())if(k!==CACHE)await caches.delete(k);await self.clients.claim()})()));
+self.addEventListener('fetch',event=>{const req=event.request;if(req.method!=='GET')return;event.respondWith((async()=>{const cached=await caches.match(req);if(cached)return cached;try{const res=await fetch(req);if(res.ok&&(res.type==='basic'||res.type==='cors')){const c=await caches.open(CACHE);c.put(req,res.clone()).catch(()=>{})}return res}catch(e){if(req.mode==='navigate')return caches.match('./index.html');throw e}})())});
