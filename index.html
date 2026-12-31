@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#101820">
+<meta name="theme-color" content="#101820">\n<link rel="manifest" href="./manifest.webmanifest">
 <title>IRAN LIFE — زندگی در شهر</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
@@ -178,7 +178,7 @@ function updateTime(dt){dayTime=(dayTime+dt*.025)%24;const hh=Math.floor(dayTime
 let last=performance.now(),fpsTick=0;
 function animate(now){requestAnimationFrame(animate);const dt=Math.min((now-last)/1000,.04);last=now;if(gameStarted){updatePlayer(dt);updateNPC(dt);updateTime(dt);if(toastTimer>0){toastTimer-=dt;if(toastTimer<=0)toast.style.opacity=0}if(++fpsTick%12===0)updateHint()}renderer.render(scene,camera)}
 requestAnimationFrame(animate);
-async function init(){setProgress(12,'در حال بارگذاری مدل سه‌بعدی انسان...');try{const gltf=await loader.loadAsync(humanURL);loadedHuman=gltf.scene;humanAnimations=gltf.animations||[];setProgress(48,'مدل انسانی سه‌بعدی آماده شد')}catch(e){console.warn('Human GLB unavailable; using detailed procedural character fallback.',e);setProgress(48,'ساخت مدل جایگزین شخصیت...')}
+if('serviceWorker' in navigator) navigator.serviceWorker.register('./service-worker.js').catch(err=>console.warn('Offline cache unavailable',err));\nasync function init(){setProgress(12,'در حال بارگذاری مدل سه‌بعدی انسان...');try{const gltf=await loader.loadAsync(humanURL);loadedHuman=gltf.scene;humanAnimations=gltf.animations||[];setProgress(48,'مدل انسانی سه‌بعدی آماده شد')}catch(e){console.warn('Human GLB unavailable; using detailed procedural character fallback.',e);setProgress(48,'ساخت مدل جایگزین شخصیت...')}
  setProgress(62,'در حال ساخت خیابان‌ها و ساختمان‌های ایرانی...');makeCrowd();setProgress(82,'در حال آماده‌سازی خودروها و هوش مصنوعی عابران...');await document.fonts?.ready;setProgress(100,'شهر آماده است');document.querySelector('#start').style.display='block'}
 document.querySelector('#start').onclick=()=>{gameStarted=true;document.querySelector('#loading').style.opacity=0;setTimeout(()=>document.querySelector('#loading').style.display='none',650);document.querySelector('#hud').style.display='block';showToast('به شهر خوش آمدی؛ اطرافت را کشف کن')};
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.55))});
