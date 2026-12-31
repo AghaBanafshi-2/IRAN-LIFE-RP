@@ -1,0 +1,8 @@
+export function createPlayer(scene,camera,T,colliders){
+ const p={position:new T.Vector3(0,0,18),velocity:new T.Vector3(),yaw:Math.PI,pitch:0,grounded:true,exitPoint:new T.Vector3(),arms:new T.Group()};
+ const sleeve=new T.MeshStandardMaterial({color:0x52616b}),skin=new T.MeshStandardMaterial({color:0xb98568});
+ for(const s of [-1,1]){const a=new T.Mesh(new T.CapsuleGeometry(.105,.46,4,8),sleeve);a.position.set(s*.28,-.37,-.48);p.arms.add(a);const h=new T.Mesh(new T.SphereGeometry(.105,12,8),skin);h.position.set(s*.3,-.65,-.48);p.arms.add(h)}camera.add(p.arms);
+ p.update=(input,dt)=>{const f=new T.Vector3(-Math.sin(p.yaw),0,-Math.cos(p.yaw)),r=new T.Vector3(-f.z,0,f.x);const k=input.keys;let x=input.x+(k.KeyD||k.ArrowRight?1:0)-(k.KeyA||k.ArrowLeft?1:0),z=-input.y+(k.KeyW||k.ArrowUp?1:0)-(k.KeyS||k.ArrowDown?1:0);const move=f.multiplyScalar(z).add(r.multiplyScalar(x));if(move.length()>1)move.normalize();move.multiplyScalar((input.running||k.ShiftLeft?6:3.4)*dt);const nx=p.position.clone().add(new T.Vector3(move.x,0,0)),nz=p.position.clone().add(new T.Vector3(0,0,move.z));if(!blocked(nx,.42))p.position.x=nx.x;if(!blocked(nz,.42))p.position.z=nz.z;p.velocity.y-=14*dt;p.position.y+=p.velocity.y*dt;if(p.position.y<0){p.position.y=0;p.velocity.y=0;p.grounded=true}camera.position.set(p.position.x,p.position.y+1.68,p.position.z);camera.rotation.order='YXZ';camera.rotation.set(p.pitch,p.yaw,0);};
+ function blocked(pos,r){return colliders.some(b=>pos.x>b.min.x-r&&pos.x<b.max.x+r&&pos.z>b.min.z-r&&pos.z<b.max.z+r)}
+ return p;
+}
