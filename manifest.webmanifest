@@ -1,0 +1,13 @@
+{
+  "name": "IRAN LIFE RP",
+  "short_name": "IRAN LIFE",
+  "description": "بازی سه‌بعدی رول‌پلی ایرانی",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#101820",
+  "theme_color": "#101820"
+}
